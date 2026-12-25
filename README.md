@@ -1,10 +1,8 @@
-# NAMI Portfolio
+# NAMI Personal Website
 
-Korean-first personal design portfolio built with Next.js, React and TypeScript.
+A Korean-first personal bio and portfolio with a retro arcade visual identity. Built with the existing Next.js, React and TypeScript stack.
 
 ## Local development
-
-Install Node.js 20.9 or newer and run
 
 ```sh
 npm ci
@@ -16,21 +14,19 @@ Open http://localhost:3000.
 ```sh
 npm run typecheck
 npm run build
-npm start
 ```
 
 ## Content
 
-Edit `lib/content.ts` to update the profile, strengths, projects, experience, education and external links. Project entries generate their own detail pages. The included projects and illustrations are examples. Replace them with approved portfolio materials before publishing.
+Update `lib/content.ts` with the approved profile, email, links, experience and projects. The portfolio starts empty until real projects are supplied. Store project images under `public/` and use their local paths and descriptive alt text. Each project gets a detail route.
 
-Set `profile.email` to enable email drafts from the inquiry dialog. Until then, the dialog copies the entered text. It does not send or store inquiries. Set `profile.resumeUrl` to a PDF URL to enable viewing and downloading.
+The GitHub link currently points to this website's repository. Replace or extend it with the desired public channels. Add a contact email to enable the email link.
 
-## Deployment and data
+## Configuration
 
-Set `SITE_URL` to the canonical origin for sitemap generation. See `.env.example`. Vercel can build this as a Next.js project using the default build command.
-
-Supabase and email delivery are not connected. Database schema, storage and notification integration require a separate design and user approval before implementation. No deployment has been performed.
+Set `SITE_URL` to the canonical site origin for sitemap generation. See `.env.example`. No database or deployment changes are required to run locally.
 
 ## Design
 
-See `DESIGN_SYSTEM.md` for visual tokens and component conventions.
+See `DESIGN_SYSTEM.md` for colors, components and responsive conventions.
+

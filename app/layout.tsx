@@ -3,11 +3,11 @@ import "./styles.css";
 import { SiteShell } from "../components/site-shell";
 
 export const metadata: Metadata = {
-  title: { default: "NAMI — Design Portfolio", template: "%s | NAMI" },
-  description: "NAMI의 디자인 역량, 프로젝트와 경험을 소개하는 개인 포트폴리오입니다.",
+  title: { default: "NAMI — Personal Website", template: "%s | NAMI" },
+  description: "NAMI의 소개, 디자인 포트폴리오와 연락 채널을 모은 개인 웹사이트입니다.",
   openGraph: {
-    title: "NAMI — Design Portfolio",
-    description: "디자인 역량과 프로젝트를 연결하는 NAMI의 포트폴리오",
+    title: "NAMI — Personal Website",
+    description: "NAMI의 개인 프로필과 포트폴리오",
     type: "website",
   },
 };
