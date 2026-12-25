@@ -1,62 +1,64 @@
 import Link from "next/link";
 import Image from "next/image";
-import { InquiryButton } from "../components/site-shell";
-import { ProjectArt } from "../components/project-art";
-import { education, experiences, profile, projects, strengths } from "../lib/content";
+import { ArcadeMenu } from "../components/site-shell";
+import { PixelAvatar } from "../components/pixel-avatar";
+import { PixelIcon } from "../components/pixel-icon";
+import { PixelTitle } from "../components/pixel-title";
+import { education, experiences, profile, projects } from "../lib/content";
 
 export default function Home() {
-  return <main id="top">
-    <section className="hero wrap" aria-labelledby="hero-title">
-      <div className="hero-copy">
-        <div className="eyebrow hero-kicker"><span className="blue-dot" /> NAMI / DESIGN PORTFOLIO</div>
-        <h1 id="hero-title">Design with<br /><span>intention.</span></h1>
-        <p className="hero-description">{profile.intro}</p>
-        <div className="hero-actions">
-          <Link href="#done" className="button button-dark">프로젝트 보기 <span aria-hidden="true">↗</span></Link>
-          <InquiryButton className="button button-outline">문의하기 <span aria-hidden="true">↗</span></InquiryButton>
+  return <main id="main" className="wrap home">
+    <section className="profile-console" aria-labelledby="profile-title">
+      <div className="console-bar"><span><span className="window-dots" aria-hidden="true"><i/><i/><i/></span> NAMI PROFILE</span><span>PLAYER 01</span></div>
+      <div className="console-body">
+        <div className="profile-copy">
+          <p className="pixel-kicker"><span aria-hidden="true">▸</span> HELLO, I’M</p>
+          <h1 id="profile-title"><span className="sr-only">Hello, I’m NAMI!</span><PixelTitle /></h1>
+          <p className="profile-role">{profile.title}</p>
+          <p className="profile-intro">{profile.intro}</p>
+          <div className="profile-actions">
+            <a className="play-button" href="#portfolio"><PixelIcon name="portfolio" /> 포트폴리오 보기 <span aria-hidden="true">→</span></a>
+            {profile.links.slice(0, 2).map(link => <a className="profile-link" key={link.url} href={link.url} target="_blank" rel="noreferrer"><PixelIcon name="links" /> {link.label} ↗</a>)}
+            <a className="profile-link" href="#contact"><PixelIcon name="contact" /> CONTACT</a>
+          </div>
+        </div>
+        <div className="avatar-stage">
+          <span className="stage-star star-one" aria-hidden="true"><PixelIcon name="star" /></span>
+          <span className="stage-star star-two" aria-hidden="true"><PixelIcon name="star" /></span>
+          <span className="stage-heart" aria-hidden="true"><PixelIcon name="heart" /></span>
+          <div className="avatar-halo" aria-hidden="true" />
+          <PixelAvatar />
+          <div className="avatar-ground" aria-hidden="true" />
+          <div className="stage-caption"><span>AVATAR</span><span>01</span></div>
         </div>
       </div>
-      <div className="hero-art">
-        <Image src="/form-study.svg" alt="푸른 배경 위에 입체적으로 얽힌 은빛 곡선의 조형 연구" fill priority unoptimized sizes="(max-width: 800px) 100vw, 50vw" />
-        <div className="art-label art-label-top"><span>FORM STUDY</span><span>001 / 003</span></div>
-        <div className="art-label art-label-bottom"><span>FIG. 01</span><span>SPATIAL FORM</span></div>
+      <div className="status-bar"><span className="status-indicator"><i/> PROFILE ONLINE</span><span className="status-hearts" aria-hidden="true">{[0,1,2,3].map(i => <PixelIcon key={i} name="heart" />)}</span></div>
+    </section>
+    <div className="menu-heading"><span className="eyebrow">GAME MENU</span><span className="menu-hint">메뉴를 선택해 주세요</span></div>
+    <ArcadeMenu />
+    <section id="portfolio" className="content-section">
+      <div className="section-title"><span className="section-number">01</span><div><p className="eyebrow">WORK ARCHIVE</p><h2>Portfolio<span>.</span></h2></div></div>
+      {projects.length ? <div className="project-grid">{projects.map(project => <Link className="project-card" key={project.slug} href={`/projects/${project.slug}`}>
+        {project.image && <Image src={project.image} alt={project.imageAlt} width={640} height={400} />}
+        <div><p className="eyebrow">{project.category}</p><h3>{project.title} ↗</h3><p>{project.summary}</p><p className="muted">{project.tools}</p></div>
+      </Link>)}</div> : <div className="empty-panel"><div className="empty-icon"><PixelIcon name="portfolio" /></div><div><p className="eyebrow">ARCHIVE EMPTY</p><h3>작업물을 준비하고 있어요</h3><p>등록된 프로젝트가 생기면 이곳에서 살펴볼 수 있어요.</p></div></div>}
+    </section>
+    <section id="about" className="content-section">
+      <div className="section-title"><span className="section-number">02</span><div><p className="eyebrow">PLAYER PROFILE</p><h2>About me<span>.</span></h2></div></div>
+      <div className="info-panel"><p className="profile-role">{profile.title}</p><p>{profile.intro}</p>
+        {experiences.length > 0 && <div><h3>경력</h3>{experiences.map(x => <p key={x.title + x.period}>{x.title} · {x.organization} · {x.period} — {x.description}</p>)}</div>}
+        {education.length > 0 && <div><h3>교육 및 활동</h3>{education.map(x => <p key={x.title}>{x.title} · {x.organization} · {x.period}</p>)}</div>}
+        {profile.resumeUrl && <a className="text-link" href={profile.resumeUrl}>이력서 보기 ↗</a>}
       </div>
     </section>
-    <div className="hero-index wrap"><span>PORTFOLIO INDEX</span><a href="#done">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
-    <section id="done" className="section wrap work-section">
-      <div className="section-heading">
-        <div><span className="eyebrow"><span className="blue-dot" /> DONE</span><h2>Selected work<span className="period">.</span></h2></div>
-        <p>문제에서 결과까지, 디자인으로 풀어낸 작업을 살펴보세요.</p>
-      </div>
-      <p className="sample-note">아래 프로젝트는 포트폴리오 구성을 위한 예시입니다.</p>
-      <div className="project-grid">{projects.map((project, index) => <Link key={project.slug} href={`/projects/${project.slug}`} className="project-card">
-        <ProjectArt project={project} />
-        <div className="card-meta"><span>{project.category}</span><span>0{index + 1} / {project.year}</span></div>
-        <div className="card-title"><h3>{project.title}</h3><span aria-hidden="true">↗</span></div>
-        <p>{project.summary}</p>
-      </Link>)}</div>
+    <section id="links" className="content-section">
+      <div className="section-title"><span className="section-number">03</span><div><p className="eyebrow">CHANNEL SELECT</p><h2>My links<span>.</span></h2></div></div>
+      <div className="link-list">{profile.links.map(link => <a className="link-row" key={link.url} href={link.url} target="_blank" rel="noreferrer"><PixelIcon name="links" /><span><strong>{link.label}</strong><small>{link.description}</small></span><span aria-hidden="true">↗</span></a>)}</div>
     </section>
-    <section id="who" className="section section-tint"><div className="wrap split-section">
-      <div><span className="eyebrow"><span className="blue-dot" /> WHO</span><h2>About NAMI<span className="period">.</span></h2></div>
-      <div className="section-body"><p className="lead">{profile.title}</p><p>{profile.intro}</p><p>사용자와 맥락을 이해하는 것에서 출발해, 명확하고 일관된 경험을 만드는 데 관심이 있습니다.</p></div>
-    </div></section>
-    <section id="good" className="section wrap">
-      <div className="section-heading"><div><span className="eyebrow"><span className="blue-dot" /> GOOD</span><h2>Strengths<span className="period">.</span></h2></div></div>
-      <div className="strength-grid">{strengths.map((item, i) => <article className="strength-card" key={item.title}><span className="eyebrow">0{i + 1}</span><h3>{item.title}</h3><p>{item.description}</p><small>{item.tools}</small></article>)}</div>
-    </section>
-    <section id="have-been" className="section section-tint"><div className="wrap split-section">
-      <div><span className="eyebrow"><span className="blue-dot" /> HAVE BEEN</span><h2>Experience<span className="period">.</span></h2></div>
-      <div className="section-body"><h3>경력</h3>{experiences.length ? experiences.map(x => <article key={x.title + x.period}><h4>{x.title} · {x.organization}</h4><p>{x.period} · {x.description}</p></article>) : <p>경력 정보가 준비 중입니다.</p>}
-        <h3>교육 및 활동</h3>{education.length ? education.map(x => <p key={x.title}>{x.title} · {x.organization} · {x.period}</p>) : <p>교육 및 활동 정보가 준비 중입니다.</p>}
-        {profile.resumeUrl ? <div className="hero-actions"><a className="button button-outline" href={profile.resumeUrl} target="_blank" rel="noreferrer">이력서 보기 ↗</a><a className="button button-outline" href={profile.resumeUrl} download>PDF 다운로드 ↓</a></div> : <p className="muted">이력서 PDF는 등록 후 제공됩니다.</p>}
-      </div>
-    </div></section>
-    <section id="contact" className="section wrap split-section contact-section">
-      <div><span className="eyebrow"><span className="blue-dot" /> CONTACT</span><h2>Let’s connect<span className="period">.</span></h2></div>
-      <div className="section-body"><p className="lead">채용 및 협업 문의를 환영합니다.</p><div className="hero-actions"><InquiryButton>문의하기 ↗</InquiryButton>
-        {profile.email && <a className="button button-outline" href={`mailto:${profile.email}`}>이메일 ↗</a>}
-        {profile.github && <a className="button button-outline" href={profile.github}>GitHub ↗</a>}
-        {profile.links.map(link => <a key={link.url} className="button button-outline" href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</a>)}</div></div>
+    <section id="contact" className="content-section">
+      <div className="section-title"><span className="section-number">04</span><div><p className="eyebrow">GET IN TOUCH</p><h2>Contact<span>.</span></h2></div></div>
+      <div className="info-panel contact-panel"><PixelIcon name="contact" /><div><h3>연락하기</h3>{profile.email ? <a className="text-link" href={`mailto:${profile.email}`}>{profile.email} ↗</a> : <p>이메일 연락처는 아직 등록되지 않았어요.</p>}</div></div>
     </section>
   </main>;
 }
+

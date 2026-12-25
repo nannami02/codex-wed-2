@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { projects } from "../../../lib/content";
-import { ProjectArt } from "../../../components/project-art";
-import { InquiryButton } from "../../../components/site-shell";
 
 export function generateStaticParams() { return projects.map(({ slug }) => ({ slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -15,16 +14,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const project = projects.find(p => p.slug === slug);
   if (!project) notFound();
-  return <main id="top" className="wrap detail-page">
-    <Link href="/#done" className="back-link">← 프로젝트 목록</Link>
-    <div className="detail-heading"><span className="eyebrow"><span className="blue-dot" /> {project.category} / {project.year}</span><h1>{project.title}<span className="period">.</span></h1><p className="lead">{project.summary}</p><p className="sample-note">예시 프로젝트</p></div>
-    <ProjectArt project={project} />
-    <div className="detail-content">
-      <div><span className="eyebrow">PROJECT DETAILS</span><h2>Overview<span className="period">.</span></h2></div>
-      <div className="section-body">
-        {[["프로젝트 배경", project.background], ["담당 역할", project.role], ["작업 과정", project.process], ["사용 도구", project.tools], ["주요 결과물", project.outcome]].map(([label, value]) => <section key={label}><h3>{label}</h3><p>{value}</p></section>)}
-        <InquiryButton>프로젝트 문의 ↗</InquiryButton>
-      </div>
+  return <main id="main" className="wrap detail-page">
+    <Link href="/#portfolio" className="back-link">← PORTFOLIO</Link>
+    <p className="eyebrow">{project.category}</p><h1>{project.title}<span>.</span></h1><p>{project.summary}</p>
+    {project.image && <Image src={project.image} alt={project.imageAlt} width={1000} height={600} />}
+    <div className="info-panel">{[["프로젝트 배경", project.background], ["담당 역할", project.role], ["작업 과정", project.process], ["사용 도구", project.tools], ["주요 결과물", project.outcome]].filter(([, value]) => value).map(([label, value]) => <section key={label}><h2>{label}</h2><p>{value}</p></section>)}
+      {project.externalUrl && <a className="text-link" href={project.externalUrl} target="_blank" rel="noreferrer">작업 링크 ↗</a>}
     </div>
   </main>;
 }
+
