@@ -1,6 +1,6 @@
 # NAMI Personal Website
 
-A Korean-first personal bio and portfolio with a retro arcade visual identity. Built with the existing Next.js, React and TypeScript stack.
+A mobile-first personal bio and portfolio built with Next.js, React and TypeScript.
 
 ## Local development
 
@@ -18,15 +18,14 @@ npm run build
 
 ## Content
 
-Update `lib/content.ts` with the approved profile, email, links, experience and projects. The portfolio starts empty until real projects are supplied. Store project images under `public/` and use their local paths and descriptive alt text. Each project gets a detail route.
+Edit `lib/content.ts` to update the profile, links, email, projects and optional experience or education. Portfolio links and sections appear when projects are registered. The contact link appears when an email is provided. The existing GitHub link points to this site's repository.
 
-The GitHub link currently points to this website's repository. Replace or extend it with the desired public channels. Add a contact email to enable the email link.
+Project images can be stored under `public/` and referenced by local paths with descriptive alt text. Each project generates a detail page.
 
 ## Configuration
 
-Set `SITE_URL` to the canonical site origin for sitemap generation. See `.env.example`. No database or deployment changes are required to run locally.
+Set `SITE_URL` to the canonical site origin for sitemap generation. See `.env.example`.
 
 ## Design
 
-See `DESIGN_SYSTEM.md` for colors, components and responsive conventions.
-
+See `DESIGN_SYSTEM.md` for visual conventions.
