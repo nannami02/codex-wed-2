@@ -1,37 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { navigation } from "../lib/content";
-import { PixelIcon } from "./pixel-icon";
+import { useState } from "react";
+
+const sections = [
+  ["WHO", "who"], ["DONE", "done"], ["GOOD", "good"], ["HAVE BEEN", "have-been"], ["CONTACT", "contact"],
+] as const;
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
   return <>
     <a className="skip-link" href="#main">본문으로 건너뛰기</a>
     <header className="site-header">
-      <div className="header-inner wrap">
-        <Link href="/" className="wordmark" aria-label="NAMI 홈"><span className="brand-icon"><PixelIcon name="star" /></span> NAMI<span className="brand-dot">.</span></Link>
-        <span className="header-caption">PERSONAL WEBSITE</span>
-        <Link href="/#contact" className="header-contact"><PixelIcon name="contact" /> CONTACT</Link>
+      <div className="header-inner">
+        <Link href="/" className="header-brand" aria-label="NAMI 홈" onClick={() => setMenuOpen(false)}>NAMI<span>.</span></Link>
+        <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="site-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "CLOSE" : "MENU"} <span aria-hidden="true">{menuOpen ? "×" : "+"}</span></button>
+        <nav id="site-navigation" className={menuOpen ? "site-nav is-open" : "site-nav"} aria-label="주요 메뉴" onKeyDown={e => { if (e.key === "Escape") setMenuOpen(false); }}>
+          {sections.map(([label, id]) => <Link key={id} href={`/#${id}`} onClick={() => setMenuOpen(false)}>{label}</Link>)}
+        </nav>
       </div>
     </header>
     {children}
-    <footer className="site-footer wrap">
-      <Link href="/" className="footer-brand">NAMI<span>.</span></Link>
-      <span>PERSONAL WEBSITE</span>
-      <Link href={pathname === "/" ? "#main" : "/"}>{pathname === "/" ? "맨 위로 ↑" : "홈으로 ↑"}</Link>
+    <footer className="site-footer">
+      <div className="footer-inner"><Link href="/" className="footer-brand">NAMI<span>.</span></Link><span>PERSONAL PORTFOLIO</span><a href="#main">맨 위로 ↑</a></div>
     </footer>
   </>;
 }
-
-export function ArcadeMenu() {
-  return <nav className="arcade-menu" aria-label="페이지 메뉴">
-    {navigation.map((item, index) => <Link key={item.id} href={`#${item.id}`} className={`menu-tile tile-${item.icon}`}>
-      <span className="tile-top"><span>0{index + 1}</span><span aria-hidden="true">↗</span></span>
-      <PixelIcon name={item.icon} className="tile-icon" />
-      <span className="tile-label">{item.label}</span>
-    </Link>)}
-  </nav>;
-}
-

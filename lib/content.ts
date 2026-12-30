@@ -21,11 +21,14 @@ export type Project = {
   role: string;
   process: string;
   outcome: string;
+  gallery?: { src: string; alt: string; width: number; height: number; caption?: string }[];
   externalUrl?: string;
 };
 
 // 실제로 확인된 프로젝트만 추가하세요.
 export const projects: Project[] = [];
+
+export const strengths: { title: string; description: string; tools?: string }[] = [];
 
 export const experiences: { title: string; organization: string; period: string; description: string }[] = [];
 export const education: { title: string; organization: string; period: string }[] = [];

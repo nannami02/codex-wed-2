@@ -1,23 +1,18 @@
 # NAMI Design System
 
 ## Direction
-Cute Retro Arcade × 8-bit Pixel Art × Modern Personal Website. Pixel graphics provide character while body text stays readable.
+An editorial personal portfolio. Large typography and an original abstract identity form introduce NAMI. Project imagery takes priority in the Selected work section.
 
 ## Colors
-- Cream `#fff8e9` and paper `#fffdf5` for backgrounds
-- Ink `#33263f` and muted text `#685b71`
-- Lavender `#dfd0f4`, pink `#f8c8d9`, butter `#ffe5a0`, mint `#cce8d9`
-- Border and shadow `#493654`
+- Paper `#f4f1eb`, ink `#201d25`, muted text `#625e68`
+- Night `#17151d`, light text `#f6f3ed`
+- Lavender accent `#b8a5f1`, dividers `#d0cbd0`
 
-## Typography
-Use a modern system sans-serif for body text. Use monospace for game labels and custom pixel glyphs for the NAMI wordmark in the profile panel.
+## Layout and typography
+Use a system sans-serif, tight display headings, restrained labels and fluid gutters. The desktop hero pairs the wordmark with the identity artwork. Mobile stacks the introduction and artwork. Content sections use a shared width and generous spacing.
 
 ## Components
-- Profile console includes a title bar, original pixel avatar, and profile status bar.
-- Menu tiles use square borders, offset shadows and pressed states.
-- Content panels share the same border and shadow treatment.
-- Project cards display only entries supplied in `lib/content.ts`.
+The header provides section navigation. Selected work features the first registered project at full width and subsequent projects in a grid. Project details support optional gallery images and previous/next links. No sample projects or career entries are generated.
 
-## Responsive and accessibility
-The menu changes from four columns to two on small screens. The profile panel stacks vertically. Keyboard focus remains visible and reduced-motion preferences are respected. Decorative graphics are hidden from assistive technology.
-
+## Motion and accessibility
+Use gentle image hover transitions and progressive scroll reveals. Respect reduced-motion preferences, keep keyboard focus visible, and provide descriptive image alt text. Content remains visible when JavaScript is unavailable.
